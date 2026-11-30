@@ -566,8 +566,11 @@
     kart.addEventListener('click', function (e) {
       if (!tilstand.visRutenett || tilstand.fase !== 'apen') { return; }
       var r = kart.getBoundingClientRect();
-      var x = Math.floor((e.clientX - r.left) / r.width * kol) + 1;
-      var y = Math.floor((e.clientY - r.top) / r.height * rad) + 1;
+      var rotert = document.body.classList.contains('rotert');
+      var fx = rotert ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width;
+      var fy = rotert ? (r.right - e.clientX) / r.width : (e.clientY - r.top) / r.height;
+      var x = Math.floor(fx * kol) + 1;
+      var y = Math.floor(fy * rad) + 1;
       x = Math.max(1, Math.min(kol, x));
       y = Math.max(1, Math.min(rad, y));
       visToast('{ x: ' + x + ', y: ' + y + ' }');
@@ -580,6 +583,12 @@
 
   /* ---------- Layout ---------- */
   function tilpassScene() {
+    // iPad på høykant: roter hele kalenderen 90° (se .rotert i style.css)
+    var vw = window.innerWidth, vh = window.innerHeight, bord = $('bord');
+    var staaende = vh > vw;
+    veksleKlasse(document.body, 'rotert', staaende);
+    bord.style.width = staaende ? vh + 'px' : '';
+    bord.style.height = staaende ? vw + 'px' : '';
     var B = ramme.clientWidth, H = ramme.clientHeight;
     if (!B || !H) { return; }
     // Fyller skjermen. Har skjermen et annet format enn 4:3, får kartet mørke kanter.

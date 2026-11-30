@@ -50,21 +50,24 @@
       </div>
 
       <div id="kart-knapper" class="lag">
-        <button id="mm-knapp" type="button">Mischief Managed</button>
-        <button id="igjen-knapp" type="button" aria-label="Vis fotsporene på nytt">
-          <svg viewBox="-30 -30 60 60" aria-hidden="true">
-            <g fill="#3a2210">
-              <g transform="translate(-9,7) rotate(-10) scale(-0.6,0.6)">
-                <path d="M1,-21C8,-21 10,-12 9,-5C8,1 5,3 1,3C-4,3 -8,0 -8,-6C-9,-14 -6,-21 1,-21Z"/>
-                <ellipse cx="0" cy="13" rx="6" ry="7.5"/>
+        <!-- Knapperaden sentreres i det tomme feltet nede til venstre på kartet -->
+        <div id="knapperad">
+          <button id="igjen-knapp" type="button" aria-label="Vis fotsporene på nytt">
+            <svg viewBox="-30 -30 60 60" aria-hidden="true">
+              <g fill="#3a2210">
+                <g transform="translate(-9,7) rotate(-10) scale(-0.6,0.6)">
+                  <path d="M1,-21C8,-21 10,-12 9,-5C8,1 5,3 1,3C-4,3 -8,0 -8,-6C-9,-14 -6,-21 1,-21Z"/>
+                  <ellipse cx="0" cy="13" rx="6" ry="7.5"/>
+                </g>
+                <g transform="translate(9,-7) rotate(10) scale(0.6,0.6)">
+                  <path d="M1,-21C8,-21 10,-12 9,-5C8,1 5,3 1,3C-4,3 -8,0 -8,-6C-9,-14 -6,-21 1,-21Z"/>
+                  <ellipse cx="0" cy="13" rx="6" ry="7.5"/>
+                </g>
               </g>
-              <g transform="translate(9,-7) rotate(10) scale(0.6,0.6)">
-                <path d="M1,-21C8,-21 10,-12 9,-5C8,1 5,3 1,3C-4,3 -8,0 -8,-6C-9,-14 -6,-21 1,-21Z"/>
-                <ellipse cx="0" cy="13" rx="6" ry="7.5"/>
-              </g>
-            </g>
-          </svg>
-        </button>
+            </svg>
+          </button>
+          <button id="mm-knapp" type="button">Mischief Managed</button>
+        </div>
       </div>
 
     </div>
