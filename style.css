@@ -1,0 +1,425 @@
+/* =====================================================================
+   style.css – pergament-design, layout og CSS 3D-bretteanimasjon
+   ===================================================================== */
+:root {
+  --bord: #24160c;
+  --bord-lys: #3b2516;
+  --panel-bg: #fbf6ea;
+  --panel-tekst: #2a1a0c;
+  --panel-kant: #c7a679;
+  --panel-dempet: #7c6449;
+  --panel-knapp: #f1e4c8;
+  --panel-knapp-aktiv: #e2cfa6;
+  --fare: #a32116;
+  --ok: #2e7d32;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bord: #120a05;
+    --bord-lys: #2a1a0e;
+    --panel-bg: #261c13;
+    --panel-tekst: #f2e5cb;
+    --panel-kant: #6e5236;
+    --panel-dempet: #b9a283;
+    --panel-knapp: #3a2b1d;
+    --panel-knapp-aktiv: #4a3726;
+    --fare: #ff8a7a;
+    --ok: #7fd58a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bord: #120a05;
+  --bord-lys: #2a1a0e;
+  --panel-bg: #261c13;
+  --panel-tekst: #f2e5cb;
+  --panel-kant: #6e5236;
+  --panel-dempet: #b9a283;
+  --panel-knapp: #3a2b1d;
+  --panel-knapp-aktiv: #4a3726;
+  --fare: #ff8a7a;
+  --ok: #7fd58a;
+  color-scheme: dark;
+}
+
+html { height: 100%; margin: 0; scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *:before, *:after { box-sizing: border-box; }
+
+/* Ingen scrolling, strekking eller dobbelttrykk-zoom */
+html, body {
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  margin: 0; padding: 0;
+  background: #24160c;
+  background: var(--bord);
+  color: #3a2210;
+  font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+/* Bordflaten kartet ligger på */
+#bord {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  overflow: hidden;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  background: #24160c;
+  background: radial-gradient(ellipse at 50% 45%, var(--bord-lys) 0%, var(--bord) 70%);
+}
+#ramme { position: relative; width: 100%; height: 100%; }
+
+/* Scenen får størrelse fra app.js: fyller skjermen i 4:3. 1em = 1 % av kartets høyde. */
+#scene {
+  position: absolute;
+  left: 0; top: 0; width: 0; height: 0;
+  font-size: 6px;
+  -webkit-perspective: 2400px;
+  perspective: 2400px;
+}
+.lag { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.lag-svg { position: absolute; top: 0; left: 0; display: block; width: 100%; height: 100%; }
+
+/* ---------- Modul 3: leilighetskartet ---------- */
+#kart {
+  z-index: 1;
+  overflow: hidden;
+  background: #e6cf9b;
+  box-shadow: 0 1.6em 4.5em rgba(0,0,0,.55), 0 .3em .8em rgba(0,0,0,.35);
+}
+#fotsporlag { -webkit-transition: opacity .5s; transition: opacity .5s; }
+#fotsporlag.tonet { opacity: 0; }
+
+/* Fotspor: dukker opp ett og ett, og blekner til et svakt spor */
+.spor {
+  opacity: 0;
+  -webkit-animation: sporFram 6s ease-out both;
+  animation: sporFram 6s ease-out both;
+}
+.spor.slutt {
+  -webkit-animation-name: sporStaa;
+  animation-name: sporStaa;
+  -webkit-animation-duration: 1.2s;
+  animation-duration: 1.2s;
+}
+@-webkit-keyframes sporFram { 0% { opacity: 0; } 7% { opacity: .95; } 40% { opacity: .85; } 100% { opacity: .22; } }
+@keyframes sporFram { 0% { opacity: 0; } 7% { opacity: .95; } 40% { opacity: .85; } 100% { opacity: .22; } }
+@-webkit-keyframes sporStaa { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes sporStaa { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 1; } }
+
+/* ---------- Modul 2: kartklaffene (CSS 3D) ---------- */
+.klaff {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  z-index: 2;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  -webkit-transition: -webkit-transform 1.8s cubic-bezier(.5,0,.25,1);
+  transition: transform 1.8s cubic-bezier(.5,0,.25,1);
+}
+#klaff-v { left: 0; -webkit-transform-origin: 0 50%; transform-origin: 0 50%; }
+#klaff-h { right: 0; -webkit-transform-origin: 100% 50%; transform-origin: 100% 50%; }
+.apen #klaff-v { -webkit-transform: rotateY(-180deg); transform: rotateY(-180deg); }
+.apen #klaff-h { -webkit-transform: rotateY(180deg); transform: rotateY(180deg); }
+.klaff.borte { visibility: hidden; }
+
+.side {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  background-repeat: no-repeat;
+  background-size: 200% 100%;  /* hver klaff viser sin halvdel av forsidebildet */
+}
+#klaff-v .forside-side { background-position: 0 0; box-shadow: inset -.5em 0 1em rgba(60,35,10,.22); }
+#klaff-h .forside-side { background-position: 100% 0; box-shadow: inset .5em 0 1em rgba(60,35,10,.22); }
+.bakside {
+  -webkit-transform: rotateY(180deg);
+  transform: rotateY(180deg);
+  background-color: #c9a56c;
+  background-image: linear-gradient(to right, rgba(80,50,20,.28), rgba(80,50,20,0) 30%, rgba(80,50,20,0) 70%, rgba(80,50,20,.28)), radial-gradient(ellipse at center, #dcc08c, #b48a52);
+  background-size: 100% 100%;
+}
+.skygge {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-transition: opacity 1.8s ease-in;
+  transition: opacity 1.8s ease-in;
+}
+#klaff-v .skygge { background: linear-gradient(to right, rgba(40,22,8,0), rgba(40,22,8,.6)); }
+#klaff-h .skygge { background: linear-gradient(to left, rgba(40,22,8,0), rgba(40,22,8,.6)); }
+.apen .skygge { opacity: 1; }
+
+/* ---------- Modul 1: forside med segl ---------- */
+#forside-lag {
+  z-index: 3;
+  pointer-events: none;
+  -webkit-transition: opacity .45s;
+  transition: opacity .45s;
+}
+.segl-skjult #forside-lag { opacity: 0; }
+.segl-skjult #segl { pointer-events: none; }
+
+#segl {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 30em; height: 30em;
+  margin: -15em 0 0 -15em;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  pointer-events: auto;
+  color: #f2d7a2;
+  background: #9c1f1a;
+  background: radial-gradient(circle at 38% 32%, #c8443a 0%, #9c1f1a 45%, #6b0f0c 80%, #4f0a08 100%);
+  box-shadow: 0 .7em 1.6em rgba(0,0,0,.45), inset 0 -.7em 1.4em rgba(0,0,0,.35), inset 0 .4em .8em rgba(255,190,160,.18);
+  -webkit-animation: pust 3.2s ease-in-out infinite;
+  animation: pust 3.2s ease-in-out infinite;
+}
+#segl:before {
+  content: "";
+  position: absolute;
+  top: 2.6em; left: 2.6em; right: 2.6em; bottom: 2.6em;
+  border-radius: 50%;
+  border: .35em solid rgba(255,220,170,.28);
+}
+#segl:after {
+  content: "";
+  position: absolute;
+  top: -1.5em; left: -1.5em; right: -1.5em; bottom: -1.5em;
+  border-radius: 50%;
+  box-shadow: 0 0 3.5em 1.2em rgba(255,214,140,.55);
+  pointer-events: none;
+  opacity: 0;
+  -webkit-animation: glod 3.2s ease-in-out infinite;
+  animation: glod 3.2s ease-in-out infinite;
+}
+#segl-tall {
+  position: absolute;
+  left: 0; right: 0; top: 50%;
+  font-size: 13em;
+  line-height: 1em;
+  height: 1em;
+  margin-top: -.52em;
+  text-align: center;
+  font-weight: bold;
+  text-shadow: 0 -.03em 0 rgba(0,0,0,.55), 0 .02em 0 rgba(255,220,180,.25);
+}
+#segl.last {
+  cursor: default;
+  color: rgba(240,222,192,.72);
+  background: #6e5640;
+  background: radial-gradient(circle at 38% 32%, #9a8064 0%, #6e5640 60%, #4e3c2b 100%);
+  -webkit-animation: none;
+  animation: none;
+}
+#segl.last:after { display: none; }
+#segl.ferdig {
+  color: #fff3d6;
+  background: #a37a2a;
+  background: radial-gradient(circle at 38% 32%, #e8c66e 0%, #b38933 55%, #7a5418 100%);
+}
+@-webkit-keyframes pust { 0%, 100% { -webkit-transform: scale(1); } 50% { -webkit-transform: scale(1.035); } }
+@keyframes pust { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+@-webkit-keyframes glod { 0%, 100% { opacity: .15; } 50% { opacity: .9; } }
+@keyframes glod { 0%, 100% { opacity: .15; } 50% { opacity: .9; } }
+
+#melding {
+  position: absolute;
+  left: 12%; width: 76%;
+  top: 70%;
+  font-size: 3.6em;
+  font-style: italic;
+  line-height: 1.35;
+  text-align: center;
+  color: #3a2210;
+  text-shadow: 0 1px 0 rgba(255,240,210,.5);
+}
+#lagringsvarsel {
+  position: absolute;
+  left: 10%; width: 80%;
+  bottom: 6%;
+  font-size: 2.3em;
+  font-style: italic;
+  line-height: 1.35;
+  text-align: center;
+  color: #7a2512;
+}
+
+/* ---------- Knapper på det åpne kartet ---------- */
+#kart-knapper {
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  -webkit-transition: opacity .6s;
+  transition: opacity .6s;
+}
+#kart-knapper button { pointer-events: none; }
+.kart-aktiv #kart-knapper { opacity: 1; }
+.kart-aktiv #kart-knapper button { pointer-events: auto; }
+
+/* Knappene ligger i det tomme feltet nede til venstre, utenfor leiligheten, så de ikke dekker kartet */
+#mm-knapp {
+  position: absolute;
+  left: 23%;
+  bottom: 3em;
+  -webkit-transform: translateX(-50%);
+  transform: translateX(-50%);
+  min-height: 44px;
+  min-width: 44px;
+  padding: .12em .9em .2em;
+  white-space: nowrap;
+  font-family: "Snell Roundhand", "Apple Chancery", "Monotype Corsiva", Palatino, Georgia, serif;
+  font-size: 4.4em;
+  font-weight: bold;
+  color: #3a2210;
+  background: rgba(243,228,190,.95);
+  border: 2px solid #3a2210;
+  border-radius: .25em;
+  box-shadow: 0 .1em .35em rgba(40,20,5,.35), inset 0 0 0 .1em rgba(243,228,190,1), inset 0 0 0 .14em rgba(58,34,16,.45);
+}
+#mm-knapp:active { background: rgba(222,200,150,.98); }
+#igjen-knapp {
+  position: absolute;
+  left: 2.2em;
+  bottom: 11.5em;
+  width: 7em; height: 7em;
+  min-width: 44px; min-height: 44px;
+  padding: 0;
+  border: 2px solid #3a2210;
+  border-radius: 50%;
+  background: rgba(243,228,190,.95);
+}
+#igjen-knapp:active { background: rgba(222,200,150,.98); }
+#igjen-knapp svg { display: block; width: 62%; height: 62%; margin: 0 auto; }
+
+/* ---------- Testmodus ---------- */
+#hjorne {
+  position: fixed;
+  top: 0; top: env(safe-area-inset-top, 0px);
+  left: 0; left: env(safe-area-inset-left, 0px);
+  width: 70px; height: 70px;
+  z-index: 16;
+}
+#testmerke {
+  display: none;
+  position: fixed;
+  top: 10px; top: calc(env(safe-area-inset-top, 0px) + 10px);
+  left: 50%;
+  -webkit-transform: translateX(-50%);
+  transform: translateX(-50%);
+  z-index: 15;
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 22px;
+  background: #b3261e;
+  color: #fff;
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0,0,0,.4);
+}
+#testmerke.vis { display: block; }
+
+#testpanel {
+  display: none;
+  position: fixed;
+  z-index: 20;
+  top: 12px; top: calc(env(safe-area-inset-top, 0px) + 12px);
+  right: 12px; right: calc(env(safe-area-inset-right, 0px) + 12px);
+  width: 360px;
+  max-width: calc(100% - 24px);
+  max-height: calc(100% - 24px);
+  max-height: calc(100% - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 16px 16px;
+  background: #fbf6ea;
+  background: var(--panel-bg);
+  color: var(--panel-tekst);
+  border: 1px solid var(--panel-kant);
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.45);
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+}
+#testpanel.vis { display: block; }
+.tp-topp { display: flex; align-items: center; justify-content: space-between; }
+.tp-topp strong { font-size: 18px; }
+.tp-gruppe { border-top: 1px solid var(--panel-kant); padding-top: 10px; margin-top: 10px; }
+.tp-tittel { font-weight: 600; margin-bottom: 4px; }
+.rad { display: flex; align-items: center; margin: 6px 0; }
+.rad > * + * { margin-left: 8px; }
+.tk {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--panel-kant);
+  border-radius: 10px;
+  background: var(--panel-knapp);
+  color: var(--panel-tekst);
+  font-family: inherit;
+  font-size: 16px;
+}
+.tk:active { background: var(--panel-knapp-aktiv); }
+.tk.pa { background: #2e6b3a; border-color: #2e6b3a; color: #fff; }
+.tk.fare { color: var(--fare); border-color: var(--fare); }
+.verdi { min-width: 130px; text-align: center; font-weight: 600; }
+.tp-liste div { margin: 2px 0; }
+.tp-hjelp { color: var(--panel-dempet); font-size: 13px; margin-top: 6px; }
+.ok { color: var(--ok); }
+.ikke { color: var(--fare); }
+
+#toast {
+  position: fixed;
+  z-index: 30;
+  left: 50%;
+  bottom: 20px; bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+  -webkit-transform: translateX(-50%);
+  transform: translateX(-50%);
+  max-width: 90%;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgba(20,12,6,.9);
+  color: #f3e6cc;
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  -webkit-transition: opacity .3s;
+  transition: opacity .3s;
+}
+#toast.vis { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  #segl, #segl:after { -webkit-animation: none; animation: none; }
+}
