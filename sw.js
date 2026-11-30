@@ -6,8 +6,8 @@
    Kommer det nye filer (f.eks. forside_kart.jpg), legg dem i FILER
    og øk tallet i CACHE.
    ===================================================================== */
-var CACHE = 'ukruttkart-v1';
-var FILER = ['./', 'index.html', 'style.css', 'app.js', 'config.js', 'assets/leilighet_kart.png'];
+var CACHE = 'ukruttkart-v3';
+var FILER = ['./', 'index.html', 'style.css', 'app.js', 'config.js', 'assets/leilighet_kart.png', 'assets/mischief.mp3', 'assets/nogood.mp3'];
 var VENT_MS = 4000;  // så lenge vi venter på nettet før lagret kopi brukes
 
 // Lagre filene første gang. En fil som mangler, stopper ikke de andre.

@@ -239,7 +239,12 @@
     if (tilstand.fase !== 'lukket' || !kanApne()) { return; }
     tilstand.fase = 'apner';
     var n = tilstand.aktivLuke;
-    forAapning(n, function () { kjorAapning(n); });
+    // «nogood» spilles først; rebusen (eller kartet) vises når klippet er ferdig
+    veksleKlasse(scene, 'lytter', true);
+    spillLyd('nogood', function () {
+      veksleKlasse(scene, 'lytter', false);
+      forAapning(n, function () { kjorAapning(n); });
+    });
   }
 
   // Rebus (fase 2): vises mellom seglet og kartet. Kaller fortsett() når svaret er riktig.
@@ -309,9 +314,48 @@
     }, 400);
   }
 
+  /* ---------- Lyd ---------- */
+  // Lydklippene hentes som blob, så de også spilles av uten internett (via sw.js).
+  var lyder = {};
+  function lastLyd(navn, fil) {
+    if (!window.fetch || !window.URL || !URL.createObjectURL) { return; }
+    fetch(fil).then(function (r) {
+      if (!r.ok) { throw new Error('mangler'); }
+      return r.blob();
+    }).then(function (b) {
+      var lyd = new Audio(URL.createObjectURL(b));
+      lyd.preload = 'auto';
+      lyder[navn] = lyd;
+    }).catch(function () { /* ingen lyd – kalenderen virker likevel */ });
+  }
+  // Må kalles direkte fra et trykk, ellers stopper iPadOS avspillingen.
+  // ferdig() kalles når klippet er spilt ferdig, eller med en gang hvis lyden ikke virker.
+  function spillLyd(navn, ferdig) {
+    var lyd = lyder[navn], kalt = false, timer = null;
+    function videre() {
+      if (kalt) { return; }
+      kalt = true;
+      if (timer) { clearTimeout(timer); }
+      if (lyd) { lyd.removeEventListener('ended', videre); }
+      if (ferdig) { ferdig(); }
+    }
+    if (!lyd) { videre(); return; }
+    try {
+      lyd.currentTime = 0;
+      if (ferdig) {
+        lyd.addEventListener('ended', videre);
+        // Sikring i tilfelle «ended» aldri kommer
+        timer = setTimeout(videre, ((lyd.duration && isFinite(lyd.duration)) ? lyd.duration : 4) * 1000 + 800);
+      }
+      var p = lyd.play();
+      if (p && p.catch) { p.catch(videre); }
+    } catch (e) { videre(); }
+  }
+
   function mischiefManaged() {
     if (tilstand.fase !== 'apen') { return; }
     tilstand.fase = 'lukker';
+    spillLyd('mischief');
     veksleKlasse(scene, 'kart-aktiv', false);
     veksleKlasse(sporBoks, 'tonet', true);
     setTimeout(function () {
@@ -635,6 +679,8 @@
     kobleTestmodus();
     miljoSjekk();
     registrerOffline();
+    lastLyd('nogood', 'assets/nogood.mp3');
+    lastLyd('mischief', 'assets/mischief.mp3');
 
     segl.addEventListener('click', apneLuke);
     $('mm-knapp').addEventListener('click', mischiefManaged);

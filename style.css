@@ -251,6 +251,9 @@ button {
   animation: none;
 }
 #segl.last:after { display: none; }
+/* Mens «nogood» spilles: seglet slutter å pulsere og gløder jevnt */
+.lytter #segl { -webkit-animation: none; animation: none; }
+.lytter #segl:after { -webkit-animation: none; animation: none; opacity: .9; }
 #segl.ferdig {
   color: #fff3d6;
   background: #a37a2a;
