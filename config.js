@@ -9,6 +9,10 @@
      via   – valgfritt: mellompunkter i rekkefølge, f.eks. midt i en døråpning,
              så sporene ikke går gjennom vegger. Kan sløyfes helt.
      slutt – gjemmestedet
+     rebus – valgfritt: spørsmålet som vises før kartet åpnes
+     svar  – svaralternativene til rebusen. Det FØRSTE er riktig;
+             appen stokker rekkefølgen hver gang. Uten rebus går luken
+             rett til kartet.
    Slå på rutenettet i testmodus og trykk på kartet for å lese av koordinater.
    Tekst etter // er notater til deg og vises aldri i appen.
    Kommaet etter hver } skal stå der, også etter den siste.
@@ -22,9 +26,11 @@ var KONFIG = {
     // ── Luke 1 ──
     {
       dag: 1,
-      start: { x: 7, y: 9 },
-      via:   [ { x: 8, y: 8 }, { x: 9, y: 8 }, { x: 13, y: 8 } ],
-      slutt: { x: 14, y: 7 },
+      start: { x: 15, y: 7 },
+      via:   [ { x: 14, y: 6 }, { x: 6, y: 6 }, { x: 5, y: 4 }, { x: 4, y: 4 } ],
+      slutt: { x: 3, y: 3 },
+      rebus: "Hvilken frukt må kiles for å komme inn på kjøkkenet?",
+      svar:  [ "Pære", "Eple", "Dragefrukt" ],
     },
 
     // ── Luke 2 ──
@@ -33,6 +39,8 @@ var KONFIG = {
       start: { x: 7, y: 9 },
       via:   [ { x: 7, y: 5 }, { x: 6, y: 5 }, { x: 5, y: 5 } ],
       slutt: { x: 5, y: 2 },
+      rebus: "Hva drikker dystraler?",
+      svar:  [ "Single malt whiskey", "Guiness", "Oak barreled Whiskey" ],
     },
 
     // ── Luke 3 ──
@@ -41,6 +49,8 @@ var KONFIG = {
       start: { x: 7, y: 9 },
       via:   [ { x: 7, y: 5 }, { x: 7, y: 3 } ],
       slutt: { x: 6, y: 3 },
+      rebus: "Hva er adressen i Søndre Syting?t",
+      svar:  [ "Hekkveien 4", "Privatveien 4", "Pivotveien 4" ],
     },
 
     // ── Luke 4 ──
@@ -49,6 +59,8 @@ var KONFIG = {
       start: { x: 7, y: 9 },
       via:   [ { x: 7, y: 5 }, { x: 9, y: 5 } ],
       slutt: { x: 14, y: 3 },
+      rebus: "Hvem er Harry’s undercover barnevakt?",
+      svar:  [ "Fru Figg", "Fru Hansen", "Fru Arabella" ],
     },
 
     // ── Luke 5 ──
@@ -57,6 +69,8 @@ var KONFIG = {
       start: { x: 7, y: 9 },
       via:   [ { x: 7, y: 7 }, { x: 6, y: 7 }, { x: 5, y: 7 } ],
       slutt: { x: 2, y: 7 },
+      rebus: "Hva er Hermines Patronus?",
+      svar:  [ "Oter", "ilder", "bever" ],
     },
 
     // ── Luke 6 ──
@@ -65,6 +79,8 @@ var KONFIG = {
       start: { x: 12, y: 4 },
       via:   [ { x: 9, y: 5 }, { x: 8, y: 5 }, { x: 7, y: 7 } ],
       slutt: { x: 6, y: 9 },
+      rebus: "Hvilken dato ble Fred (eldst) og Frank født?",
+      svar:  [ "1. april", "31. juli", "24. desember" ],
     },
 
     // ── Luke 7 ──
@@ -73,6 +89,8 @@ var KONFIG = {
       start: { x: 7, y: 9 },
       via:   [ { x: 8, y: 8 }, { x: 9, y: 8 } ],
       slutt: { x: 11, y: 7 },
+      rebus: "På hvilken side står det om varulver?",
+      svar:  [ "S. 394", "S. 392", "S. 390" ],
     },
 
     // ── Luke 8 ──
@@ -81,6 +99,8 @@ var KONFIG = {
       start: { x: 7, y: 9 },
       via:   [ { x: 7, y: 5 }, { x: 6, y: 5 }, { x: 5, y: 5 } ],
       slutt: { x: 2, y: 5 },
+      rebus: "Hvilken annen kjent trollmann som kjempet for de gode har et maleri på Humlesnurrs kontor i film nr 2?",
+      svar:  [ "Gandalf", "Trollmannen fra Oz", "Merlin" ],
     },
 
     // ── Luke 9 ──
@@ -89,6 +109,8 @@ var KONFIG = {
       start: { x: 7, y: 9 },
       via:   [ { x: 7, y: 5 }, { x: 9, y: 5 }, { x: 10, y: 3 } ],
       slutt: { x: 11, y: 2 },
+      rebus: "Hva var ifølge JKR den tredje lukten Hermine luktet av Amorosia? “Nyklipt gress, nytt pergament og ..”",
+      svar:  [ "Ronnys hår", "Skeivskank", "Krumms aftershavet" ],
     },
 
     // ── Luke 10 ──

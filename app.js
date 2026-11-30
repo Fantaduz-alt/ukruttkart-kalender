@@ -4,8 +4,8 @@
 (function () {
   'use strict';
 
-  // Åpner testpanelet automatisk mens vi utvikler. MÅ settes til false før kalenderen gis bort.
-  var DEMO_APNE_TESTPANEL = true;
+  // Testpanelet åpnes bare med fem trykk i øvre venstre hjørne eller med #test i adressen.
+  var DEMO_APNE_TESTPANEL = false;
 
   var ANTALL_LUKER = 24;
   // Kartet fyller skjermen i samme format som bildene (2048 × 1536 px, liggende).
@@ -13,6 +13,7 @@
   var KART_BREDDE = 2048;
   var KART_HOYDE = 1536;
   var NOKKEL = 'ukruttkart.aktivLuke';   // localStorage-nøkkel
+  var NOKKEL_REBUS = 'ukruttkart.lostRebus';  // luken der rebusen er løst, men kartet ikke lukket
   var BRETT_MS = 1800;                   // må matche transition i style.css
   var STEG = 68;                         // avstand mellom fotavtrykk (kartpiksler)
   var SIDE = 19;                         // sideavstand venstre/høyre fot (kartpiksler)
@@ -31,6 +32,7 @@
   var sporBoks = $('fotsporlag'), rutenettBoks = $('rutenett');
   var klaffV = $('klaff-v'), klaffH = $('klaff-h');
   var panel = $('testpanel'), testmerke = $('testmerke'), toastEl = $('toast');
+  var rebusTekst = $('rebus-tekst'), rebusSvar = $('rebus-svar');
 
   var konfig = window.KONFIG;
   var kol = 15, rad = 10;
@@ -68,6 +70,19 @@
   function lagreLuke(n) {
     if (!lagringOk) { return; }
     try { window.localStorage.setItem(NOKKEL, String(n)); } catch (e) { /* ignorer */ }
+  }
+
+  function hentLostRebus() {
+    if (!lagringOk) { return null; }
+    try { return parseInt(window.localStorage.getItem(NOKKEL_REBUS), 10) || null; } catch (e) { return null; }
+  }
+  function lagreLostRebus(n) {
+    if (!lagringOk) { return; }
+    try { window.localStorage.setItem(NOKKEL_REBUS, String(n)); } catch (e) { /* ignorer */ }
+  }
+  function glemLostRebus() {
+    if (!lagringOk) { return; }
+    try { window.localStorage.removeItem(NOKKEL_REBUS); } catch (e) { /* ignorer */ }
   }
 
   /* ---------- Dato ---------- */
@@ -110,6 +125,26 @@
     }
     return '';
   }
+  // Gir { tekst, svar } hvis luken har en gyldig rebus, ellers null
+  function rebusFor(n) {
+    var d = finnDag(n);
+    if (!d || typeof d.rebus !== 'string' || !d.rebus.trim()) { return null; }
+    if (!Array.isArray(d.svar) || d.svar.length < 2) { return null; }
+    for (var i = 0; i < d.svar.length; i++) {
+      if (typeof d.svar[i] !== 'string' || !d.svar[i].trim()) { return null; }
+    }
+    return { tekst: d.rebus.trim(), svar: d.svar };
+  }
+  function rebusOversikt() {
+    var med = [], ugyldig = [], n, d;
+    for (n = 1; n <= ANTALL_LUKER; n++) {
+      d = finnDag(n);
+      if (rebusFor(n)) { med.push(n); }
+      else if (d && (d.rebus || d.svar)) { ugyldig.push(n); }
+    }
+    return { med: med, ugyldig: ugyldig };
+  }
+
   function alleKonfigFeil() {
     var feil = [], n, f;
     for (n = 1; n <= ANTALL_LUKER; n++) {
@@ -207,8 +242,53 @@
     forAapning(n, function () { kjorAapning(n); });
   }
 
-  // Fase 2: gåte og talegjenkjenning kobles inn her. Kall fortsett() når svaret er riktig.
-  function forAapning(n, fortsett) { fortsett(); }
+  // Rebus (fase 2): vises mellom seglet og kartet. Kaller fortsett() når svaret er riktig.
+  function forAapning(n, fortsett) {
+    var r = rebusFor(n);
+    if (!r || hentLostRebus() === n) { fortsett(); return; }
+    visRebus(n, r, fortsett);
+  }
+
+  function stokk(liste) {
+    var i, j, t;
+    for (i = liste.length - 1; i > 0; i--) {
+      j = Math.floor(Math.random() * (i + 1));
+      t = liste[i]; liste[i] = liste[j]; liste[j] = t;
+    }
+    return liste;
+  }
+
+  function visRebus(n, r, fortsett) {
+    // Det første svaret i config.js er riktig; rekkefølgen stokkes hver gang
+    var alternativer = stokk(r.svar.map(function (tekst, i) { return { tekst: tekst, riktig: i === 0 }; }));
+    var ferdig = false;
+    rebusTekst.textContent = r.tekst;
+    rebusSvar.innerHTML = '';
+    alternativer.forEach(function (alt) {
+      var knapp = document.createElement('button');
+      knapp.type = 'button';
+      knapp.className = 'rebus-knapp';
+      knapp.textContent = alt.tekst;
+      knapp.addEventListener('click', function () {
+        if (ferdig || knapp.disabled) { return; }
+        if (alt.riktig) {
+          ferdig = true;
+          veksleKlasse(knapp, 'riktig', true);
+          lagreLostRebus(n);
+          setTimeout(function () {
+            veksleKlasse(scene, 'rebus-vis', false);
+            setTimeout(fortsett, 350);
+          }, 900);
+        } else {
+          veksleKlasse(knapp, 'feil', true);
+          knapp.disabled = true;
+        }
+      });
+      rebusSvar.appendChild(knapp);
+    });
+    veksleKlasse(scene, 'segl-skjult', true);
+    veksleKlasse(scene, 'rebus-vis', true);
+  }
 
   function kjorAapning(n) {
     tilstand.apenLuke = n;
@@ -242,6 +322,7 @@
       setTimeout(function () {
         tilstand.aktivLuke = Math.min(tilstand.apenLuke + 1, ANTALL_LUKER + 1);
         lagreLuke(tilstand.aktivLuke);
+        glemLostRebus();
         tilstand.apenLuke = null;
         sporBoks.innerHTML = '';
         tegnRutenett();
@@ -359,6 +440,11 @@
       'config.js: ' + (feil.length ? '<span class="ikke">' + feil.length + ' feil</span>' : '<span class="ok">alle 24 luker OK</span>')
     ];
     feil.forEach(function (f) { linjer.push('<span class="ikke">' + f + '</span>'); });
+    var rb = rebusOversikt();
+    linjer.push('Rebus: ' + (rb.med.length ? 'luke ' + rb.med.join(', ') : 'ingen'));
+    if (rb.ugyldig.length) {
+      linjer.push('<span class="ikke">Ufullstendig rebus (trenger minst to svar): luke ' + rb.ugyldig.join(', ') + '</span>');
+    }
     $('tp-status').innerHTML = '<div>' + linjer.join('</div><div>') + '</div>';
 
     var datoBryter = $('tp-dato-bryter');
@@ -392,9 +478,30 @@
       'Startet fra Hjem-skjermen: ' + (hjem ? 'ja' : 'nei'),
       'Adresse: ' + location.protocol.replace(':', ''),
       'iOS: ' + iosTekst,
-      'Safari-versjon: ' + (safari ? safari[1] : 'ukjent')
+      'Safari-versjon: ' + (safari ? safari[1] : 'ukjent'),
+      'Uten internett: ' + offlineStatus()
     ];
     $('tp-miljo').innerHTML = '<div>' + r.join('</div><div>') + '</div>';
+  }
+
+  function offlineStatus() {
+    if (!('serviceWorker' in navigator)) { return '<span class="ikke">støttes ikke</span>'; }
+    if (navigator.serviceWorker.controller) { return '<span class="ok">klar</span>'; }
+    return '<span class="ikke">ikke klar ennå – åpne appen på nytt med internett</span>';
+  }
+
+  /* ---------- Bruk uten internett ---------- */
+  // sw.js lagrer filene på iPaden. Virker bare via https (GitHub Pages), ikke fra en lokal fil.
+  function registrerOffline() {
+    if (!('serviceWorker' in navigator)) { return; }
+    try {
+      navigator.serviceWorker.register('sw.js').catch(function () { /* f.eks. lokal fil – ignorer */ });
+      navigator.serviceWorker.addEventListener('controllerchange', miljoSjekk);
+    } catch (e) { /* ignorer */ }
+    // Be Safari om å ikke slette lagrede data
+    try {
+      if (navigator.storage && navigator.storage.persist) { navigator.storage.persist().catch(function () {}); }
+    } catch (e) { /* ignorer */ }
   }
 
   function endreTestdato(delta) {
@@ -410,6 +517,7 @@
   function endreLuke(delta) {
     tilstand.aktivLuke = Math.max(1, Math.min(ANTALL_LUKER + 1, tilstand.aktivLuke + delta));
     lagreLuke(tilstand.aktivLuke);
+    glemLostRebus();
     oppdaterForside();
     oppdaterPanel();
   }
@@ -441,6 +549,7 @@
       if (!window.confirm('Sette kalenderen tilbake til luke 1?')) { return; }
       tilstand.aktivLuke = 1;
       lagreLuke(1);
+      glemLostRebus();
       oppdaterForside();
       oppdaterPanel();
       visToast('Kalenderen står nå på luke 1.');
@@ -516,6 +625,7 @@
     hindreScrolling();
     kobleTestmodus();
     miljoSjekk();
+    registrerOffline();
 
     segl.addEventListener('click', apneLuke);
     $('mm-knapp').addEventListener('click', mischiefManaged);

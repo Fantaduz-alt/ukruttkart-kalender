@@ -272,6 +272,63 @@ button {
   color: #7a2512;
 }
 
+/* ---------- Rebus (fase 2) ---------- */
+#rebus {
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  -webkit-transition: opacity .45s;
+  transition: opacity .45s;
+}
+.rebus-vis #rebus { opacity: 1; pointer-events: auto; }
+#rebus-boks {
+  position: absolute;
+  left: 13%; width: 74%;
+  top: 34%;
+  text-align: center;
+}
+#rebus-tekst {
+  font-size: 4.2em;
+  font-style: italic;
+  line-height: 1.3;
+  color: #3a2210;
+  text-shadow: 0 1px 0 rgba(255,240,210,.5);
+  margin-bottom: .5em;
+}
+#rebus-svar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.rebus-knapp {
+  min-height: 44px;
+  min-width: 46%;
+  max-width: 100%;
+  margin-top: .4em;
+  padding: .35em 1.1em .4em;
+  font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 3.7em;
+  line-height: 1.25;
+  color: #3a2210;
+  background: rgba(243,228,190,.93);
+  border: 2px solid #3a2210;
+  border-radius: .3em;
+  box-shadow: 0 .1em .3em rgba(40,20,5,.3);
+  -webkit-transition: opacity .4s;
+  transition: opacity .4s;
+}
+.rebus-knapp:active { background: rgba(222,200,150,.98); }
+.rebus-knapp.feil { opacity: .3; }
+.rebus-knapp.riktig {
+  color: #3a2210;
+  background: #d9b45a;
+  background: radial-gradient(circle at 40% 35%, #f4dc8c 0%, #d9b45a 60%, #b38933 100%);
+  -webkit-animation: riktig .9s ease-out;
+  animation: riktig .9s ease-out;
+}
+@-webkit-keyframes riktig { 0% { -webkit-transform: scale(1); } 40% { -webkit-transform: scale(1.07); } 100% { -webkit-transform: scale(1); } }
+@keyframes riktig { 0% { transform: scale(1); } 40% { transform: scale(1.07); } 100% { transform: scale(1); } }
+
 /* ---------- Knapper på det åpne kartet ---------- */
 #kart-knapper {
   z-index: 4;
