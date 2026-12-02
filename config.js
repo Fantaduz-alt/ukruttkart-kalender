@@ -36,10 +36,10 @@ var KONFIG = {
     // ── Luke 2 ──
     {
       dag: 2,
-      start: { x: 7, y: 9 },
-      via:   [ { x: 7, y: 5 }, { x: 6, y: 5 }, { x: 5, y: 5 } ],
-      slutt: { x: 5, y: 2 },
-      rebus: "Hva drikker dystraler?",
+      start: { x: 15 y: 7 },
+      via:   [ { x: 14, y: 6 }, { x: 7, y: 6 }, { x: 6, y: 5 }, { x: 5, y: 6 }, { x: 6, y: 6 } ],
+      slutt: { x: 6, y: 7 },
+      rebus: "Hva drikker Abraxan-hestene til Beauxbatons magiakademi?",
       svar:  [ "Single malt whiskey", "Guiness", "Oak barreled Whiskey" ],
     },
 
