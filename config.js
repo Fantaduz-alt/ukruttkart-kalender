@@ -37,7 +37,7 @@ var KONFIG = {
     {
       dag: 2,
       start: { x: 15 y: 7 },
-      via:   [ { x: 14, y: 6 }, { x: 7, y: 6 }, { x: 6, y: 5 }, { x: 5, y: 6 }, { x: 6, y: 6 } ],
+      via:   [ { x: 14, y: 6 }, { x: 7, y: 6 }, { x: 6, y: 6 } ],
       slutt: { x: 6, y: 7 },
       rebus: "Hva drikker Abraxan-hestene til Beauxbatons magiakademi?",
       svar:  [ "Single malt whiskey", "Guiness", "Oak barreled Whiskey" ],
