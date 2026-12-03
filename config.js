@@ -46,10 +46,10 @@ var KONFIG = {
     // ── Luke 3 ──
     {
       dag: 3,
-      start: { x: 7, y: 9 },
-      via:   [ { x: 7, y: 5 }, { x: 7, y: 3 } ],
+      start: { x: 15, y: 7 },
+      via:   [ { x: 14, y: 6 }, { x: 6, y: 6 } ],
       slutt: { x: 6, y: 3 },
-      rebus: "Hva er adressen i Søndre Syting?t",
+      rebus: "Hva er adressen i Søndre Syting?",
       svar:  [ "Hekkveien 4", "Privatveien 4", "Pivotveien 4" ],
     },
 
