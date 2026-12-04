@@ -66,9 +66,9 @@ var KONFIG = {
     // ── Luke 5 ──
     {
       dag: 5,
-      start: { x: 7, y: 9 },
-      via:   [ { x: 7, y: 7 }, { x: 6, y: 7 }, { x: 5, y: 7 } ],
-      slutt: { x: 2, y: 7 },
+      start: { x: 3, y: 8 },
+      via:   [ { x: 4, y: 6 }, { x: 6, y: 6 }, { x: 7, y: 4 } ],
+      slutt: { x: 10, y: 4 },
       rebus: "Hva er Hermines Patronus?",
       svar:  [ "Oter", "ilder", "bever" ],
     },
