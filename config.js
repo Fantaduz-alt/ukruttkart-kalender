@@ -56,10 +56,10 @@ var KONFIG = {
     // ── Luke 4 ──
     {
       dag: 4,
-      start: { x: 7, y: 9 },
-      via:   [ { x: 7, y: 5 }, { x: 9, y: 5 } ],
-      slutt: { x: 14, y: 3 },
-      rebus: "Hvem er Harry’s undercover barnevakt?",
+      start: { x: 15, y: 7 },
+      via:   [ { x: 14, y: 9 }, { x: 13, y: 9 }, { x: 12, y: 8 } ],
+      slutt: { x: 9, y: 6 },
+      rebus: "Hvem er Harry’s undercover 'barnevakt'?",
       svar:  [ "Fru Figg", "Fru Hansen", "Fru Arabella" ],
     },
 
