@@ -70,7 +70,7 @@ var KONFIG = {
       via:   [ { x: 4, y: 6 }, { x: 6, y: 6 }, { x: 7, y: 4 } ],
       slutt: { x: 10, y: 4 },
       rebus: "Hva er Hermines Patronus?",
-      svar:  [ "Oter", "ilder", "bever" ],
+      svar:  [ "Oter", "Ilder", "Bever" ],
     },
 
     // ── Luke 6 ──
