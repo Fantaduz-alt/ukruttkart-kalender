@@ -76,9 +76,9 @@ var KONFIG = {
     // ── Luke 6 ──
     {
       dag: 6,
-      start: { x: 12, y: 4 },
-      via:   [ { x: 9, y: 5 }, { x: 8, y: 5 }, { x: 7, y: 7 } ],
-      slutt: { x: 6, y: 9 },
+      start: { x: 3, y: 8 },
+      via:   [ { x: 3, y: 7 }, { x: 4, y: 6 }, { x: 9, y: 6 }, { x: 9, y: 7 } ],
+      slutt: { x: 8, y: 7 },
       rebus: "Hvilken dato ble Fred (eldst) og Frank født?",
       svar:  [ "1. april", "31. juli", "24. desember" ],
     },
@@ -86,9 +86,9 @@ var KONFIG = {
     // ── Luke 7 ──
     {
       dag: 7,
-      start: { x: 7, y: 9 },
-      via:   [ { x: 8, y: 8 }, { x: 9, y: 8 } ],
-      slutt: { x: 11, y: 7 },
+      start: { x: 3, y: 8 },
+      via:   [ { x: 3, y: 7 }, { x: 4, y: 6 }, { x: 9, y: 6 }, { x: 9, y: 7 }, { x: 11, y: 7 } ],
+      slutt: { x: 11, y: 6 },
       rebus: "På hvilken side står det om varulver?",
       svar:  [ "S. 394", "S. 392", "S. 390" ],
     },
