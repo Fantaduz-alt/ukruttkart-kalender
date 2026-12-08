@@ -96,9 +96,9 @@ var KONFIG = {
     // ── Luke 8 ──
     {
       dag: 8,
-      start: { x: 7, y: 9 },
-      via:   [ { x: 7, y: 5 }, { x: 6, y: 5 }, { x: 5, y: 5 } ],
-      slutt: { x: 2, y: 5 },
+      start: { x: 3, y: 8 },
+      via:   [ { x: 3, y: 7 }, { x: 4, y: 6 }, { x: 14, y: 6 } ],
+      slutt: { x: 14, y: 3 },
       rebus: "Hvilken annen kjent trollmann som kjempet for de gode har et maleri på Humlesnurrs kontor i film nr 2?",
       svar:  [ "Gandalf", "Trollmannen fra Oz", "Merlin" ],
     },
@@ -106,9 +106,9 @@ var KONFIG = {
     // ── Luke 9 ──
     {
       dag: 9,
-      start: { x: 7, y: 9 },
-      via:   [ { x: 7, y: 5 }, { x: 9, y: 5 }, { x: 10, y: 3 } ],
-      slutt: { x: 11, y: 2 },
+      start: { x: 3, y: 8 },
+      via:   [ { x: 3, y: 7 }, { x: 4, y: 6 }, { x: 6, y: 6 }, { x: 6, y: 5 }, { x: 4, y: 4 } ],
+      slutt: { x: 2, y: 4 },
       rebus: "Hva var ifølge JKR den tredje lukten Hermine luktet av Amorosia? “Nyklipt gress, nytt pergament og ..”",
       svar:  [ "Ronnys hår", "Skeivskank", "Krumms aftershavet" ],
     },
@@ -116,9 +116,11 @@ var KONFIG = {
     // ── Luke 10 ──
     {
       dag: 10,
-      start: { x: 7, y: 9 },
-      via:   [ { x: 7, y: 5 }, { x: 7, y: 3 } ],
-      slutt: { x: 7, y: 2 },
+      start: { x: 3, y: 8 },
+      via:   [ { x: 3, y: 7 }, { x: 4, y: 6 }, { x: 6, y: 6 } ],
+      slutt: { x: 6, y: 3 },
+      rebus: "Hva heter tidsskriftet til familien Lunekjær?",
+      svar:  [ "Kleggen", "Myggen", "Vepsen" ],
     },
 
     // ── Luke 11 ──
