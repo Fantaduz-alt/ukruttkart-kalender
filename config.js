@@ -126,9 +126,11 @@ var KONFIG = {
     // ── Luke 11 ──
     {
       dag: 11,
-      start: { x: 7, y: 9 },
-      via:   [ { x: 7, y: 7 }, { x: 6, y: 7 }, { x: 5, y: 7 } ],
-      slutt: { x: 4, y: 9 },
+      start: { x: 3, y: 8 },
+      via:   [ { x: 3, y: 7 }, { x: 4, y: 6 }, { x: 5, y: 6 }, { x: 6, y: 5 }, { x: 7, y: 6 } ],
+      slutt: { x: 6, y: 7 },
+      rebus: "Hvor mange søsken er det i familien Wiltersen?",
+      svar:  [ "7", "6", "5" ],
     },
 
     // ── Luke 12 ──
