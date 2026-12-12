@@ -136,17 +136,21 @@ var KONFIG = {
     // ── Luke 12 ──
     {
       dag: 12,
-      start: { x: 7, y: 9 },
-      via:   [ { x: 8, y: 8 }, { x: 9, y: 8 } ],
-      slutt: { x: 11, y: 9 },
+      start: { x: 3, y: 8 },
+      via:   [ { x: 3, y: 7 }, { x: 4, y: 6 }, { x: 5, y: 6 }, { x: 6, y: 4 }, { x: 8, y: 4 } ],
+      slutt: { x: 8, y: 2 },
+      rebus: "Hvem er den eldste av brødrene til Gulla?",
+      svar:  [ "Rolf-Arthur", "Kalle", "Perry" ],
     },
 
     // ── Luke 13 ──
     {
       dag: 13,
-      start: { x: 3, y: 4 },
-      via:   [ { x: 5, y: 5 }, { x: 6, y: 5 } ],
-      slutt: { x: 8, y: 9 },
+      start: { x: 3, y: 8 },
+      via:   [ { x: 3, y: 7 }, { x: 4, y: 6 }, { x: 5, y: 6 }, { x: 6, y: 4 }, { x: 10, y: 4 } ],
+      slutt: { x: 10, y: 2 },
+      rebus: "Hvilket yrke har foreldrene til Hermine?",
+      svar:  [ "Tannleger", "Leger", "Veterinærer" ],
     },
 
     // ── Luke 14 ──
