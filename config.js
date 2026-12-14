@@ -156,17 +156,21 @@ var KONFIG = {
     // ── Luke 14 ──
     {
       dag: 14,
-      start: { x: 7, y: 9 },
-      via:   [ { x: 7, y: 5 }, { x: 9, y: 5 } ],
-      slutt: { x: 11, y: 3 },
+      start: { x: 3, y: 8 },
+      via:   [ { x: 3, y: 7 }, { x: 4, y: 6 }, { x: 14, y: 6 } ],
+      slutt: { x: 14, y: 3 },
+      rebus: "Hvor mange poeng får man for å fange gullsnoppen?",
+      svar:  [ "150", "100", "10" ],
     },
 
     // ── Luke 15 ──
     {
       dag: 15,
-      start: { x: 7, y: 9 },
-      via:   [ { x: 7, y: 5 }, { x: 6, y: 5 }, { x: 5, y: 5 } ],
-      slutt: { x: 3, y: 4 },
+      start: { x: 3, y: 8 },
+      via:   [ { x: 3, y: 7 }, { x: 4, y: 6 }, { x: 14, y: 6 }, { x: 15, y: 7 }, { x: 13, y: 9 }, { x: 10, y: 6 }, { x: 4, y: 6 } ],
+      slutt: { x: 4, y: 7 },
+      rebus: "Hva er maskotten til Håsblås?",
+      svar:  [ "Grevling", "Kråke", "Ørn" ],
     },
 
     // ── Luke 16 ──
