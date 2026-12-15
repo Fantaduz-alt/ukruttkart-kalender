@@ -176,17 +176,21 @@ var KONFIG = {
     // ── Luke 16 ──
     {
       dag: 16,
-      start: { x: 7, y: 9 },
-      via:   [ { x: 7, y: 7 }, { x: 6, y: 7 }, { x: 5, y: 7 } ],
-      slutt: { x: 5, y: 6 },
+      start: { x: 3, y: 8 },
+      via:   [ { x: 3, y: 7 }, { x: 4, y: 6 } ],
+      slutt: { x: 11, y: 6 },
+      rebus: "Hva heter ballen man scorer mål med i rumpeldunk?",
+      svar:  [ "Sluffen", "Skuffen", "Guffen" ],
     },
 
     // ── Luke 17 ──
     {
       dag: 17,
-      start: { x: 10, y: 4 },
-      via:   [ { x: 13, y: 5 }, { x: 13, y: 7 } ],
-      slutt: { x: 12, y: 9 },
+      start: { x: 3, y: 8 },
+      via:   [ { x: 3, y: 7 }, { x: 4, y: 6 } ],
+      slutt: { x: 12, y: 6 },
+      rebus: "Hvilken av disse julegavene fikk Harry først?",
+      svar:  [ "En halvpundsmynt fra Dumlingene", "Boken Kanoner i Flukt fra Ronny", "Sirupsnugater fra Gygrid" ],
     },
 
     // ── Luke 18 ──
