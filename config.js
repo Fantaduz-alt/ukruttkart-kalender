@@ -196,25 +196,31 @@ var KONFIG = {
     // ── Luke 18 ──
     {
       dag: 18,
-      start: { x: 7, y: 9 },
-      via:   [ { x: 7, y: 5 }, { x: 7, y: 3 } ],
-      slutt: { x: 8, y: 3 },
+      start: { x: 3, y: 8 },
+      via:   [ { x: 3, y: 7 }, { x: 4, y: 6 }, { x: 6, y: 6 }, { x: 5, y: 4 } ],
+      slutt: { x: 3, y: 3 },
+      rebus: "Hvor bodde søsteren til Petunya sammen med mannen frem til de gikk bort?",
+      svar:  [ "Gudriksdal", "Magnoliakroken", "Søndre Syting" ],
     },
 
     // ── Luke 19 ──
     {
       dag: 19,
-      start: { x: 7, y: 9 },
-      via:   [ { x: 7, y: 5 }, { x: 9, y: 5 } ],
-      slutt: { x: 9, y: 2 },
+      start: { x: 3, y: 8 },
+      via:   [ { x: 3, y: 7 }, { x: 4, y: 6 }, { x: 5, y: 6 }, { x: 7, y: 4 }, { x: 10, y: 4 }, { x: 10, y: 3 }, { x: 10, y: 4 }, { x: 13, y: 4 } ],
+      slutt: { x: 13, y: 2 },
+      rebus: "Hva er mellomnavnet til McSnurp?",
+      svar:  [ "Hun har ikke mellomnavn", "Euphemia", "Morag" ],
     },
 
     // ── Luke 20 ──
     {
       dag: 20,
-      start: { x: 2, y: 7 },
-      via:   [ { x: 5, y: 7 }, { x: 6, y: 7 } ],
-      slutt: { x: 7, y: 6 },
+      start: { x: 3, y: 8 },
+      via:   [ { x: 3, y: 7 }, { x: 4, y: 6 }, { x: 6, y: 6 }, { x: 5, y: 6 }, { x: 3, y: 7 } ],
+      slutt: { x: 4, y: 7 },
+      rebus: "Hva heter Leketøykjeden som Fred og Frank starter?",
+      svar:  [ "Wiltersens Wærste", "Fred & Franks Fabelaktige Funn", "Wiltersens Ville Verden" ],
     },
 
     // ── Luke 21 ──
