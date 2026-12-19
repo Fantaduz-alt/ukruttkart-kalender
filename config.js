@@ -209,8 +209,8 @@ var KONFIG = {
       start: { x: 3, y: 8 },
       via:   [ { x: 3, y: 7 }, { x: 4, y: 6 }, { x: 5, y: 6 }, { x: 7, y: 4 }, { x: 10, y: 4 }, { x: 10, y: 3 }, { x: 10, y: 4 }, { x: 13, y: 4 } ],
       slutt: { x: 13, y: 2 },
-      rebus: "Hva er mellomnavnet til McSnurp?",
-      svar:  [ "Hun har ikke mellomnavn", "Euphemia", "Morag" ],
+      rebus: "Hva heter broren til Albus Humlesnurr?",
+      svar:  [ "Abriam", "Ambrosius", "Aurelius" ],
     },
 
     // ── Luke 20 ──
